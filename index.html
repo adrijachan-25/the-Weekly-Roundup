@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weekly Dump — two directions</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font-family: Inter, system-ui, sans-serif; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
+  main { max-width: 760px; width: 100%; }
+  h1 { font: 700 clamp(44px, 8vw, 72px)/1 "UnifrakturCook", serif; margin: 0 0 8px; text-align: center; }
+  p { text-align: center; color: #6E6A64; margin: 0 0 40px; }
+  .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  a { display: flex; flex-direction: column; gap: 8px; padding: 28px; border: 1px solid #111; text-decoration: none; color: #111; }
+  a:hover { background: #111; color: #fff; }
+  a strong { font-size: 22px; }
+  a span { font-size: 15px; opacity: .75; }
+  @media (max-width: 600px) { .pick { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Weekly Dump</h1>
+  <p>Two directions for the same finds. Pick one to explore.</p>
+  <div class="pick">
+    <a href="a.html"><strong>A · The newspaper</strong><span>Weekly front page: a lead story, columns, back issues.</span></a>
+    <a href="b.html"><strong>B · The categories</strong><span>Category cards that open into a dark, searchable board.</span></a>
+  </div>
+</main>
+</body>
+</html>
