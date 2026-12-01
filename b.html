@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Roundup — Prototype B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF; --ink: #0D0C22; --muted: #6E6D7A; --line: #E7E7E9; --soft: #F3F3F4;
+  --dark: #1C1D24; --dark-2: #25262F; --dark-ink: #C9CBD6; --dark-muted: #8A8D9C; --accent: #FF4F1F;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+a { color: inherit; }
+button { font-family: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.proto { background: var(--ink); color: #fff; font: 600 13px Inter, sans-serif; text-align: center; padding: 8px 16px; }
+
+/* ---------- Front page ---------- */
+.top { display: flex; align-items: center; gap: 32px; padding: 20px 32px; }
+.brand { font: italic 400 30px/1 "Instrument Serif", Georgia, serif; text-decoration: none; white-space: nowrap; }
+.top nav { display: flex; gap: 24px; font: 600 14px Inter, sans-serif; }
+.top nav a { text-decoration: none; padding: 10px 0; }
+.pill { margin-left: auto; display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 999px; padding: 0 18px; height: 44px; width: min(320px, 40vw); }
+.pill input { border: 0; background: transparent; outline: 0; font: 15px Inter, sans-serif; width: 100%; color: var(--ink); }
+.pill:focus-within { outline: 3px solid #EA4C89; outline-offset: 2px; }
+.front { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+.front-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+.front-head h1 { margin: 0; font: 500 22px Inter, sans-serif; }
+.front-head p { margin: 0; color: var(--muted); font-size: 15px; }
+.cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.cat { border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.cat-head { display: flex; align-items: center; gap: 14px; }
+.cat-icon { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font: 700 20px Inter, sans-serif; }
+.cat-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cat-name a { font: 500 16px Inter, sans-serif; text-decoration: none; }
+.cat-name span { font-size: 14px; color: var(--muted); }
+.btn-open { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 600 14px Inter, sans-serif; text-decoration: none; display: inline-flex; align-items: center; }
+.btn-open:hover { border-color: var(--ink); }
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.thumbs a, .thumbs .empty-slot { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--soft); display: block; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s ease; }
+.thumbs a:hover img { transform: scale(1.04); }
+.thumbs .text-thumb { display: flex; align-items: flex-end; padding: 10px; font: italic 13px/1.3 Inter, sans-serif; color: var(--muted); }
+
+/* ---------- Inside page (dark, mymind-style) ---------- */
+body.inside { background: var(--dark); color: var(--dark-ink); }
+.inside-wrap { display: flex; min-height: 100vh; }
+.rail { flex: 0 0 72px; display: flex; flex-direction: column; align-items: center; padding-top: 48px; }
+.rail a { writing-mode: vertical-rl; transform: rotate(180deg); text-decoration: none; font: 400 28px/1 Inter, sans-serif; color: var(--dark-muted); display: flex; align-items: center; gap: 10px; padding: 8px; }
+.rail a:hover { color: #fff; }
+.inside-main { flex: 1; min-width: 0; padding: 32px 48px 80px 8px; }
+.big-search { position: sticky; top: 16px; z-index: 2; display: flex; align-items: center; background: rgba(13, 14, 19, .92); border-radius: 999px; padding: 0 28px; height: 64px; margin-bottom: 8px; }
+.big-search input { border: 0; outline: 0; background: transparent; width: 100%; color: #E9EAF0; font: italic 400 34px/1 "Instrument Serif", Georgia, serif; }
+.big-search input::placeholder { color: #7D8090; }
+.big-search:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.inside-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 14px 8px 22px; border-bottom: 1px solid #343642; margin-bottom: 24px; font-size: 14px; color: var(--dark-muted); }
+.inside-meta strong { color: #E9EAF0; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a { text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid #3A3C48; font-size: 13px; color: var(--dark-ink); }
+.chips a[aria-current="page"] { background: #E9EAF0; color: var(--dark); border-color: #E9EAF0; }
+.masonry { columns: 3 300px; column-gap: 24px; }
+.slot { break-inside: avoid; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+.caption { text-align: center; font-size: 14px; color: var(--dark-muted); }
+
+/* ---------- The find card (your design) ---------- */
+.find { background: #fff; color: #111; border-radius: 22px; padding: 26px 26px 18px; display: flex; flex-direction: column; gap: 10px; }
+.find-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.find-logo { width: 40px; height: 40px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 17px Inter, sans-serif; }
+.find-date { font-size: 15px; color: #111; }
+.find h3 { margin: 0; font: 700 21px/1.25 Inter, sans-serif; }
+.find .why { margin: 0; font: italic 400 16px/1.4 Inter, sans-serif; color: #6B6B70; }
+.find .img { margin: 12px 0 4px; border-radius: 4px; overflow: hidden; background: var(--soft); }
+.find .img img { width: 100%; display: block; }
+.find .tags { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 6px; }
+.find .tags span { font: italic 14px Inter, sans-serif; color: #6B6B70; }
+.find .open { align-self: flex-start; font: 500 18px Inter, sans-serif; text-decoration: none; padding: 10px 6px 4px; }
+.find .open:hover { text-decoration: underline; }
+.empty-state { color: var(--dark-muted); font: italic 28px "Instrument Serif", serif; padding: 60px 0; text-align: center; }
+
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; gap: 12px 20px; padding: 16px; }
+  .pill { width: 100%; margin-left: 0; }
+  .cats { grid-template-columns: 1fr; gap: 20px; }
+  .front { padding: 20px 16px 60px; }
+  .rail { flex-basis: 40px; padding-top: 24px; }
+  .rail a { font-size: 20px; }
+  .inside-main { padding: 16px 16px 60px 0; }
+  .big-search { height: 52px; padding: 0 18px; }
+  .big-search input { font-size: 26px; }
+}
+
+.logo, .find-logo { position: relative; overflow: hidden; }
+.logo img, .find-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+</style>
+</head>
+<body>
+<div class="proto">Prototype B · categories first — sample finds, everything clickable</div>
+<div id="app"></div>
+<script>
+const ITEMS = [{"id": "r1", "url": "https://roastrover.framer.website/", "title": "RoastRover", "why": "A coffee brand case study where the AI assistant feels like part of the product.", "material": "websites", "tags": ["product", "ui"], "image": "https://framerusercontent.com/images/AMoRoZ7SDk9WWtml8urBt9yXgQE.png", "logo": "https://roastrover.framer.website/favicon.ico", "site": "roastrover.framer.website", "date": "2026-12-01T09:10:00Z", "lead": true}, {"id": "r2", "url": "https://www.designer.tips/", "title": "Designer Tips", "why": "Tools, basics and practice in one place \u2014 a starter kit for learning design.", "material": "websites", "tags": ["ui"], "image": "https://cdn.prod.website-files.com/5fb81eec5f6bb950eeeec931/6389f9c642ab4a7a94c3103b_open-graph-designer.tips%20(1).png", "logo": "https://cdn.prod.website-files.com/5fb81eec5f6bb950eeeec931/61c5e55acf62c5f938fef73f_Favicon-1.png", "site": "designer.tips", "date": "2026-12-01T09:05:00Z", "lead": false}, {"id": "r3", "url": "https://x.com/oguzyagizkara/status/1853758448166453708", "title": "Post by @oguzyagizkara", "why": "A post worth a second look \u2014 swap in your own line.", "material": "posts", "tags": ["interaction"], "image": "", "logo": "https://x.com/favicon.ico", "site": "x.com", "date": "2026-12-01T09:00:00Z", "lead": false}, {"id": "s0", "url": "https://rauno.me/", "title": "Hover states on rauno.me", "why": "Every hover has weight \u2014 nothing snaps, it settles.", "material": "websites", "tags": ["interaction", "motion"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23B9A98F%27/%3E%3Crect%20x=%2760%27%20y=%2760%27%20width=%27300%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "rauno.me", "date": "2026-11-29T06:12:00Z", "lead": false}, {"id": "s1", "url": "https://linear.app/", "title": "Linear homepage", "why": "Dark UI that still feels warm.", "material": "websites", "tags": ["ui", "typography"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%238C8A86%27/%3E%3Crect%20x=%2773%27%20y=%2760%27%20width=%27317%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "linear.app", "date": "2026-11-29T03:40:00Z", "lead": false}, {"id": "s2", "url": "https://x.com/", "title": "Thread on empty states", "why": "Empty states as onboarding, not an apology.", "material": "posts", "tags": ["product", "ui"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23D8D2C6%27/%3E%3Crect%20x=%2786%27%20y=%2760%27%20width=%27334%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "x.com", "date": "2026-11-29T02:35:00Z", "lead": false}, {"id": "s3", "url": "https://youtube.com/", "title": "Checkout flow walkthrough", "why": "Errors appear exactly where your eyes already are.", "material": "videos", "tags": ["interaction"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%239C97A8%27/%3E%3Crect%20x=%2799%27%20y=%2760%27%20width=%27351%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "youtube.com", "date": "2026-11-27T12:50:00Z", "lead": false}, {"id": "s4", "url": "https://awwwards.com/", "title": "Awwwards \u2014 Site of the Day", "why": "Scroll storytelling that never fights the reader.", "material": "websites", "tags": ["motion"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%238E9A93%27/%3E%3Crect%20x=%27112%27%20y=%2760%27%20width=%27368%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "awwwards.com", "date": "2026-11-25T15:33:00Z", "lead": false}, {"id": "s5", "url": "https://spotify.com/", "title": "Design podcast episode", "why": "Trade-offs, not frameworks.", "material": "podcasts", "tags": ["product"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23D9C3A8%27/%3E%3Crect%20x=%27125%27%20y=%2760%27%20width=%27385%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "spotify.com", "date": "2026-11-28T02:00:00Z", "lead": false}, {"id": "s6", "url": "https://fonts.google.com/", "title": "Fraunces on Google Fonts", "why": "A serif with soft wonk.", "material": "websites", "tags": ["typography"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23C4C7B8%27/%3E%3Crect%20x=%27138%27%20y=%2760%27%20width=%27402%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "fonts.google.com", "date": "2026-11-28T16:44:00Z", "lead": false}, {"id": "s7", "url": "https://cosmos.so/", "title": "Cosmos \u2014 editorial layouts", "why": "Big type, tiny captions.", "material": "posts", "tags": ["graphic"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23B49686%27/%3E%3Crect%20x=%27151%27%20y=%2760%27%20width=%27419%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "cosmos.so", "date": "2026-11-27T08:25:00Z", "lead": false}, {"id": "s8", "url": "https://spotify.com/", "title": "Design Better", "why": "How teams make calls.", "material": "podcasts", "tags": ["product"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23CDC2CF%27/%3E%3Crect%20x=%27164%27%20y=%2760%27%20width=%27436%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "spotify.com", "date": "2026-11-25T03:10:00Z", "lead": false}, {"id": "s9", "url": "https://are.na/", "title": "Are.na channel on grids", "why": "A plain list, still curated.", "material": "articles", "tags": ["graphic"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23DDD8CC%27/%3E%3Crect%20x=%27177%27%20y=%2760%27%20width=%27453%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "are.na", "date": "2026-11-24T10:32:00Z", "lead": false}, {"id": "s10", "url": "https://medium.com/", "title": "Essay on restraint", "why": "Saying less is a design decision.", "material": "articles", "tags": ["branding"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23A7B1B8%27/%3E%3Crect%20x=%27190%27%20y=%2760%27%20width=%27470%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "medium.com", "date": "2026-11-24T09:00:00Z", "lead": false}, {"id": "s11", "url": "https://youtube.com/", "title": "Motion study reel", "why": "Easing is personality.", "material": "videos", "tags": ["motion"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%23C9BFAE%27/%3E%3Crect%20x=%27203%27%20y=%2760%27%20width=%27487%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "youtube.com", "date": "2026-11-20T09:00:00Z", "lead": false}, {"id": "s12", "url": "https://example.com/", "title": "A studio portfolio", "why": "The cursor is the CTA.", "material": "websites", "tags": ["interaction"], "image": "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27800%27%20height=%27500%27%3E%3Crect%20width=%27800%27%20height=%27500%27%20fill=%27%239FA79B%27/%3E%3Crect%20x=%27216%27%20y=%2760%27%20width=%27304%27%20height=%27240%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%276%27/%3E%3Ctext%20x=%2740%27%20y=%27460%27%20font-family=%27monospace%27%20font-size=%2726%27%20fill=%27%23161412%27%3Ethumbnail%20from%20the%20link%3C/text%3E%3C/svg%3E", "logo": "", "site": "example.com", "date": "2026-11-12T09:00:00Z", "lead": false}];
+const CATS = [
+  { key: "interaction", label: "Interaction", color: "#EA4C89" },
+  { key: "motion", label: "Motion", color: "#6E4CE8" },
+  { key: "ui", label: "UI", color: "#1F8A70" },
+  { key: "typography", label: "Typography", color: "#0D0C22" },
+  { key: "graphic", label: "Graphic", color: "#E8742C" },
+  { key: "product", label: "Product", color: "#2F6FDE" },
+  { key: "branding", label: "Branding", color: "#B0306A" },
+  { key: "illustration", label: "Illustration", color: "#3C8C3C" },
+];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const fmt = (iso) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
+const catOf = (i) => (i.tags || [])[0] || "";
+const byNewest = (a, b) => b.date.localeCompare(a.date);
+const logoColor = (s) => ["#E60023", "#0D0C22", "#1F8A70", "#6E4CE8", "#E8742C", "#2F6FDE"][[...s].reduce((n, c) => n + c.charCodeAt(0), 0) % 6];
+const app = document.getElementById("app");
+
+function findCard(i) {
+  const site = i.site || host(i.url);
+  return `
+  <article class="find">
+    <div class="find-top">
+      <span class="find-logo" role="img" aria-label="Source: ${esc(site)}" style="background:${logoColor(site)}">${esc(site.charAt(0).toUpperCase())}${i.logo ? `<img src="${esc(i.logo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>
+      <span class="find-date">${esc(fmt(i.date))}</span>
+    </div>
+    <h3>${esc(i.title)}</h3>
+    <p class="why">${esc(i.why)}</p>
+    ${i.image ? `<div class="img"><img src="${esc(i.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ""}
+    <div class="tags">${(i.tags || []).map((t) => `<span>#${esc(t)}</span>`).join("")}</div>
+    <a class="open" href="${esc(i.url)}" target="_blank" rel="noopener">Open link</a>
+  </article>`;
+}
+
+function front() {
+  document.body.className = "";
+  const used = CATS.filter((c) => ITEMS.some((i) => catOf(i) === c.key));
+  app.innerHTML = `
+  <header class="top">
+    <a class="brand" href="#/">The Weekly Roundup</a>
+    <nav aria-label="Main"><a href="#/">Categories</a><a href="#/c/all">All finds</a></nav>
+    <form class="pill" role="search" id="front-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="fq" class="sr-only">Search all finds</label>
+      <input id="fq" type="search" placeholder="Search…" autocomplete="off">
+    </form>
+  </header>
+  <main class="front">
+    <div class="front-head"><h1>My finds, by category</h1><p>${ITEMS.length} finds · ${used.length} categories</p></div>
+    <div class="cats">
+      ${used.map((c) => {
+        const list = ITEMS.filter((i) => catOf(i) === c.key).sort(byNewest);
+        const slots = [0, 1, 2].map((n) => {
+          const it = list[n];
+          if (!it) return `<span class="empty-slot" aria-hidden="true"></span>`;
+          return it.image
+            ? `<a href="#/c/${c.key}" aria-label="${esc(it.title)}"><img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>`
+            : `<a href="#/c/${c.key}" class="text-thumb">${esc(it.why)}</a>`;
+        }).join("");
+        return `
+        <section class="cat" aria-labelledby="cat-${c.key}">
+          <div class="cat-head">
+            <span class="cat-icon" style="background:${c.color}" aria-hidden="true">${esc(c.label.charAt(0))}</span>
+            <div class="cat-name"><a id="cat-${c.key}" href="#/c/${c.key}">${esc(c.label)}</a><span>${list.length} ${list.length === 1 ? "find" : "finds"} · latest ${esc(fmt(list[0].date).split(",")[0])}</span></div>
+            <a class="btn-open" href="#/c/${c.key}">Open</a>
+          </div>
+          <div class="thumbs">${slots}</div>
+        </section>`;
+      }).join("")}
+    </div>
+  </main>`;
+  document.getElementById("front-search").addEventListener("submit", (e) => {
+    e.preventDefault();
+    location.hash = "#/c/all?q=" + encodeURIComponent(document.getElementById("fq").value.trim());
+  });
+}
+
+function inside(key, q) {
+  document.body.className = "inside";
+  const cat = CATS.find((c) => c.key === key);
+  const label = cat ? cat.label : "All finds";
+  const pool = (cat ? ITEMS.filter((i) => catOf(i) === key) : ITEMS).slice().sort(byNewest);
+  const used = CATS.filter((c) => ITEMS.some((i) => catOf(i) === c.key));
+  app.innerHTML = `
+  <div class="inside-wrap">
+    <div class="rail"><a href="#/" aria-label="Back to all categories">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform:rotate(90deg)"><path d="m15 18-6-6 6-6"/></svg>${esc(label.toLowerCase())}</a></div>
+    <main class="inside-main">
+      <form class="big-search" role="search" onsubmit="return false">
+        <label for="iq" class="sr-only">Search ${esc(label)}</label>
+        <input id="iq" type="search" placeholder="Search ${esc(label.toLowerCase())}…" autocomplete="off" value="${esc(q)}">
+      </form>
+      <div class="inside-meta">
+        <span><strong id="count"></strong></span>
+        <nav class="chips" aria-label="Categories">
+          <a href="#/c/all"${!cat ? ' aria-current="page"' : ""}>All</a>
+          ${used.map((c) => `<a href="#/c/${c.key}"${c.key === key ? ' aria-current="page"' : ""}>${esc(c.label)}</a>`).join("")}
+        </nav>
+      </div>
+      <div class="masonry" id="grid"></div>
+    </main>
+  </div>`;
+  const input = document.getElementById("iq");
+  const draw = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = pool.filter((i) => words.every((w) => [i.title, i.why, i.site, ...(i.tags || [])].join(" ").toLowerCase().includes(w)));
+    document.getElementById("count").textContent = `${hits.length} ${hits.length === 1 ? "find" : "finds"}`;
+    document.getElementById("grid").innerHTML = hits.length
+      ? hits.map((i) => `<div class="slot">${findCard(i)}<span class="caption">${esc(i.site || host(i.url))}</span></div>`).join("")
+      : `<p class="empty-state">Nothing here matches.</p>`;
+  };
+  input.addEventListener("input", draw);
+  draw();
+  if (q) input.focus();
+}
+
+function route() {
+  const h = location.hash.replace(/^#/, "") || "/";
+  const m = h.match(/^\/c\/([a-z]+)(?:\?q=(.*))?$/);
+  window.scrollTo(0, 0);
+  m ? inside(m[1], decodeURIComponent(m[2] || "")) : front();
+}
+addEventListener("hashchange", route);
+document.addEventListener("keydown", (e) => {
+  const box = document.getElementById("iq") || document.getElementById("fq");
+  if (e.key === "/" && box && document.activeElement !== box) { e.preventDefault(); box.focus(); }
+});
+route();
+</script>
+</body>
+</html>
